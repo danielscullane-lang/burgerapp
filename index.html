@@ -39,10 +39,10 @@ body {
   min-height: 100vh;
 }
 
-/* ── NORWESTER utility ── */
+/* ââ NORWESTER utility ââ */
 .nw { font-family: 'Norwester', 'Segoe UI', sans-serif; letter-spacing: 0.06em; }
 
-/* ── PIN GATE ── */
+/* ââ PIN GATE ââ */
 .pin-gate {
   position: fixed; inset: 0; z-index: 10000;
   background: radial-gradient(ellipse at 50% 30%, #2d0a0a 0%, #0a0a0f 70%);
@@ -80,7 +80,7 @@ body {
 .pin-gate.exit { animation: fadeOut 0.4s ease forwards; }
 @keyframes fadeOut { to { opacity: 0; transform: scale(1.04); pointer-events: none; } }
 
-/* ── APP ── */
+/* ââ APP ââ */
 #app { display: none; min-height: 100vh; }
 
 .app-header {
@@ -100,11 +100,11 @@ body {
 }
 .app-header-sub { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 1px; }
 
-/* ── SCREENS ── */
+/* ââ SCREENS ââ */
 .screen { display: none; max-width: 600px; margin: 0 auto; padding: 24px 16px 110px; }
 .screen.active { display: block; }
 
-/* ── NAME ── */
+/* ââ NAME ââ */
 .name-card {
   background: var(--card);
   border: 1px solid var(--border-gold);
@@ -122,128 +122,14 @@ body {
 .name-input {
   width: 100%; padding: 14px 18px;
   border: 1px solid var(--border-gold); border-radius: 10px;
-  background: var(--card2); color: var(--text);
-  font-size: 1.3rem; font-weight: 700; text-align: center;
-  font-family: 'Norwester', sans-serif; letter-spacing: 0.05em;
-  outline: none; margin-bottom: 16px;
-}
-.name-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212,175,55,0.15); }
-.name-input::placeholder { font-family: 'Segoe UI', sans-serif; font-size: 1rem; font-weight: 400; color: var(--muted); }
-
-/* ── BUTTONS ── */
-.btn-primary {
-  display: block; width: 100%; padding: 15px;
-  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
-  color: #fff; border: none; border-radius: 12px;
-  font-family: 'Norwester', sans-serif;
-  font-size: 1.1rem; letter-spacing: 0.08em;
-  cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
-}
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(155,28,28,0.5); }
-.btn-primary:active { transform: translateY(1px); }
-.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-.btn-back {
-  background: none; border: 1px solid var(--border);
-  color: var(--muted); border-radius: 10px;
-  padding: 10px 20px; font-size: 0.9rem; font-weight: 600;
-  font-family: inherit; cursor: pointer; margin-bottom: 20px;
-  transition: border-color 0.15s, color 0.15s;
-}
-.btn-back:hover { border-color: var(--gold-dim); color: var(--text); }
-
-.btn-add-another {
-  display: block; width: 100%;
-  background: none; border: 1px dashed var(--border);
-  color: var(--muted); border-radius: 12px;
-  padding: 14px; font-size: 0.95rem; font-weight: 600;
-  font-family: inherit; cursor: pointer; margin-top: 10px;
-  transition: all 0.15s;
-}
-.btn-add-another:hover { border-color: var(--gold-dim); color: var(--gold); }
-
-/* ── MENU ── */
-.menu-greeting {
-  font-family: 'Norwester', sans-serif;
-  font-size: 1.3rem; color: var(--gold);
-  letter-spacing: 0.06em; text-align: center;
-  margin-bottom: 20px;
-}
-.section-label {
-  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--gold-dim); font-weight: 700; margin: 24px 0 10px;
-  border-bottom: 1px solid var(--border-gold); padding-bottom: 6px;
-}
-.menu-item {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin-bottom: 8px;
-  display: flex; align-items: center; gap: 12px;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-}
-.menu-item:hover { border-color: var(--gold-dim); background: var(--card2); }
-.menu-item.selected { border-color: var(--gold); background: rgba(212,175,55,0.07); }
-.menu-item-icon { font-size: 1.8rem; flex-shrink: 0; width: 36px; text-align: center; }
-.menu-item-info { flex: 1; }
-.menu-item-name { font-weight: 700; font-size: 0.95rem; }
-.menu-item-price { font-size: 0.82rem; color: var(--gold-dim); font-weight: 600; margin-top: 2px; }
-.menu-item-check {
-  width: 26px; height: 26px; border-radius: 50%;
-  border: 1px solid var(--border); background: transparent;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.9rem; transition: all 0.15s; flex-shrink: 0;
-  color: transparent;
-}
-.menu-item.selected .menu-item-check {
-  background: var(--gold); border-color: var(--gold); color: #000;
-}
-
-/* ── DRINKS 18+ badge ── */
-.age-badge {
-  display: inline-block;
-  background: rgba(155,28,28,0.3); border: 1px solid var(--primary);
-  color: #fca5a5; border-radius: 999px;
-  font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em;
-  padding: 2px 8px; margin-left: 6px; vertical-align: middle;
-  text-transform: uppercase;
-}
-.age-warning {
-  background: rgba(155,28,28,0.15);
-  border: 1px solid var(--primary-dark);
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 0.82rem;
-  color: #fca5a5;
-  margin-bottom: 10px;
-  margin-top: 4px;
-  line-height: 1.5;
-}
-
-/* ── BURGER OPTIONS ── */
-.burger-options {
-  background: var(--card2); border: 1px solid var(--border);
-  border-top: none; border-radius: 0 0 12px 12px;
-  padding: 14px 16px; margin-top: -8px; margin-bottom: 8px;
-  display: none;
-}
-.burger-options.active { display: block; }
-.options-label { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
-.options-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-.opt-btn {
-  padding: 6px 13px; border-radius: 999px;
-  border: 1px solid var(--border); background: var(--card);
-  color: var(--text); font-size: 0.82rem; font-weight: 600;
-  font-family: inherit; cursor: pointer; transition: all 0.15s;
+  background: var(--card2); cursor: pointer; transition: all 0.15s;
 }
 .opt-btn:hover { border-color: var(--gold-dim); }
 .opt-btn.selected { background: var(--gold); border-color: var(--gold); color: #000; font-weight: 800; }
 .opt-btn.double { border-color: var(--primary); color: #fca5a5; }
 .opt-btn.double.selected { background: var(--primary-light); border-color: var(--primary-light); color: #fff; }
 
-/* ── ORDER BAR ── */
+/* ââ ORDER BAR ââ */
 .order-bar {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
   background: linear-gradient(135deg, #1a0505, #12121a);
@@ -267,7 +153,7 @@ body {
 }
 .btn-checkout:hover { transform: scale(1.03); }
 
-/* ── CHECKOUT ── */
+/* ââ CHECKOUT ââ */
 .order-card {
   background: var(--card); border: 1px solid var(--border-gold);
   border-radius: var(--radius); padding: 20px; margin-bottom: 12px;
@@ -294,7 +180,7 @@ body {
   border-top: 1px solid var(--gold-dim);
 }
 
-/* ── PAYMENT ── */
+/* ââ PAYMENT ââ */
 .currency-bubble {
   background: rgba(212,175,55,0.07); border: 1px solid var(--border-gold);
   border-radius: 10px; padding: 10px 14px;
@@ -303,7 +189,128 @@ body {
 }
 .currency-bubble span { color: var(--gold); font-weight: 800; }
 
-/* ── SLICK PAYMENT CARD ── */
+/* ââ SLICK PAYMENT CARD ââ */
+.payment-card {
+  background: linear-gradient(145deg, #0d2b1a 0%, #0a1f14 60%, #061409 100%);
+  border: 1px solid #1a4731;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.payment-card::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(22,163,74,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.payment-chip {
+  width: 44px; height: 32px;
+  background: linear-gradient(135deg, #d4af37, #a68c28);
+  border-radius: 6px; margin-bottom: 20px;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.3);
+  position: relative;
+}
+.payment-chip::after {
+  content: '';
+  position: absolute; inset: 6px;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 3px;
+}
+.payment-amount-row { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 20px; }
+.payment-pence {
+  font-family: 'Norwester', sans-serif;
+  font-size: 3.2rem; color: #fff; letter-spacing: 0.02em;
+  line-height: 1; text-shadow: 0 0 30px rgba(74,222,128,0.4);
+}
+.payment-pounds {
+  font-size: 1rem; color: #4ade80; font-weight: 600;
+  margin-bottom: 8px; opacity: 0.8;
+}
+.payment-band {
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px; padding: 14px 16px;
+  display: flex; gap: 24px;
+}
+.payment-field { flex: 1; }
+.payment-field-label {
+  font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: #4ade80; font-weight: 700; margin-bottom: 4px; opacity: 0.8;
+}
+.payment-field-value {
+  font-family: 'Norwester', sans-serif; font-size: 1.05rem;
+  color: #fff; letter-spacing: 0.08em;
+}
+.payme cursor: pointer; transition: all 0.15s;
+}
+.opt-btn:hover { border-color: var(--gold-dim); }
+.opt-btn.selected { background: var(--gold); border-color: var(--gold); color: #000; font-weight: 800; }
+.opt-btn.double { border-color: var(--primary); color: #fca5a5; }
+.opt-btn.double.selected { background: var(--primary-light); border-color: var(--primary-light); color: #fff; }
+
+/* ââ ORDER BAR ââ */
+.order-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: linear-gradient(135deg, #1a0505, #12121a);
+  border-top: 1px solid var(--gold-dim);
+  padding: 12px 20px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.order-bar.visible { transform: translateY(0); }
+.order-bar-info { flex: 1; }
+.order-bar-name { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.order-bar-total { font-family: 'Norwester', sans-serif; font-size: 1.2rem; color: var(--gold); letter-spacing: 0.04em; }
+.btn-checkout {
+  padding: 12px 22px;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+  color: #fff; border: none; border-radius: 10px;
+  font-family: 'Norwester', sans-serif; font-size: 1rem; letter-spacing: 0.06em;
+  cursor: pointer; white-space: nowrap; transition: transform 0.15s;
+}
+.btn-checkout:hover { transform: scale(1.03); }
+
+/* ââ CHECKOUT ââ */
+.order-card {
+  background: var(--card); border: 1px solid var(--border-gold);
+  border-radius: var(--radius); padding: 20px; margin-bottom: 12px;
+}
+.order-card-name {
+  font-family: 'Norwester', sans-serif;
+  font-size: 1.1rem; color: var(--gold); letter-spacing: 0.06em;
+  margin-bottom: 14px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-gold);
+}
+.order-line {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 7px 0; border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+.order-line:last-child { border-bottom: none; }
+.order-line-name { flex: 1; font-weight: 600; }
+.order-line-price { font-weight: 800; color: var(--gold); margin-left: 12px; }
+.order-line-opts { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+.order-total {
+  display: flex; justify-content: space-between;
+  font-family: 'Norwester', sans-serif; font-size: 1.2rem; color: var(--gold);
+  letter-spacing: 0.04em; padding-top: 12px; margin-top: 4px;
+  border-top: 1px solid var(--gold-dim);
+}
+
+/* ââ PAYMENT ââ */
+.currency-bubble {
+  background: rgba(212,175,55,0.07); border: 1px solid var(--border-gold);
+  border-radius: 10px; padding: 10px 14px;
+  font-size: 0.82rem; color: var(--gold-dim); margin-bottom: 14px;
+  font-weight: 600; line-height: 1.6;
+}
+.currency-bubble span { color: var(--gold); font-weight: 800; }
+
+/* ââ SLICK PAYMENT CARD ââ */
 .payment-card {
   background: linear-gradient(145deg, #0d2b1a 0%, #0a1f14 60%, #061409 100%);
   border: 1px solid #1a4731;
@@ -363,7 +370,7 @@ body {
   text-align: center;
 }
 
-/* ── COUPON ── */
+/* ââ COUPON ââ */
 .coupon-box {
   background: var(--card); border: 1px solid var(--border-gold);
   border-radius: 14px; padding: 18px 20px; margin-bottom: 14px;
@@ -395,7 +402,7 @@ body {
 .coupon-msg.err { color: #f87171; }
 .discount-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.95rem; color: #4ade80; font-weight: 700; }
 
-/* ── MEMBERSHIP ── */
+/* ââ MEMBERSHIP ââ */
 .member-box {
   background: var(--card); border: 1px solid var(--border-gold);
   border-radius: 14px; padding: 18px 20px; margin-bottom: 14px;
@@ -424,7 +431,7 @@ body {
 .member-input:focus { border-color: var(--gold); }
 .member-input::placeholder { font-family: 'Segoe UI', sans-serif; font-size: 0.85rem; letter-spacing: 0; color: var(--muted); }
 
-/* ── CONFIRM ── */
+/* ââ CONFIRM ââ */
 .confirm-screen { text-align: center; padding: 48px 20px; }
 .confirm-icon { font-size: 5rem; animation: confirmPop 0.5s ease; display: block; }
 @keyframes confirmPop { 0%{transform:scale(0)} 60%{transform:scale(1.2)} 100%{transform:scale(1)} }
@@ -463,7 +470,7 @@ body {
 
 <!-- PIN GATE -->
 <div class="pin-gate" id="pin-gate">
-  <div class="pin-logo">🍔</div>
+  <div class="pin-logo">ð</div>
   <div class="pin-title">The Scullery</div>
   <div class="pin-subtitle">Members only</div>
   <div class="pin-dots" id="pin-dots">
@@ -491,7 +498,7 @@ body {
 <!-- APP -->
 <div id="app">
   <div class="app-header">
-    <div class="app-header-logo">🍔</div>
+    <div class="app-header-logo">ð</div>
     <div class="app-header-title">The Scullery</div>
     <div class="app-header-sub">Family Burger Bar</div>
   </div>
@@ -499,10 +506,10 @@ body {
   <!-- NAME -->
   <div class="screen active" id="screen-name">
     <div class="name-card">
-      <h2>Who's ordering? 👋</h2>
+      <h2>Who's ordering? ð</h2>
       <p>Type your name to get started</p>
       <input class="name-input" id="name-input" type="text" placeholder="Your name..." maxlength="30" autocomplete="off" />
-      <button class="btn-primary" onclick="startOrder()">Start My Order 🍔</button>
+      <button class="btn-primary" onclick="startOrder()">Start My Order ð</button>
     </div>
   </div>
 
@@ -510,108 +517,108 @@ body {
   <div class="screen" id="screen-menu">
     <p class="menu-greeting" id="menu-greeting"></p>
 
-    <div class="section-label">🍔 Burgers</div>
+    <div class="section-label">ð Burgers</div>
     <div class="menu-item" id="item-burger" onclick="toggleBurger()">
-      <div class="menu-item-icon">🍔</div>
+      <div class="menu-item-icon">ð</div>
       <div class="menu-item-info">
         <div class="menu-item-name">Beef Burger</div>
-        <div class="menu-item-price">£15</div>
+        <div class="menu-item-price">Â£15</div>
       </div>
-      <div class="menu-item-check" id="burger-check">✓</div>
+      <div class="menu-item-check" id="burger-check">â</div>
     </div>
     <div class="burger-options" id="burger-options">
       <div class="options-label">Customise your burger</div>
       <div class="options-grid">
-        <button class="opt-btn double" id="opt-double" onclick="toggleOpt('double')">⬆️ Double up (+£5)</button>
-        <button class="opt-btn" id="opt-cheese" onclick="toggleOpt('cheese')">🧀 Cheese</button>
-        <button class="opt-btn" id="opt-special-cheese" onclick="toggleOpt('special-cheese')">🧀✨ Special cheese</button>
-        <button class="opt-btn" id="opt-onions" onclick="toggleOpt('onions')">🧅 Caramelised onions</button>
-        <button class="opt-btn" id="opt-crispy-onions" onclick="toggleOpt('crispy-onions')">🧅🔥 Crispy fried onions</button>
-        <button class="opt-btn" id="opt-lettuce" onclick="toggleOpt('lettuce')">🥬 Lettuce</button>
-        <button class="opt-btn" id="opt-tomato" onclick="toggleOpt('tomato')">🍅 Tomato</button>
-        <button class="opt-btn" id="opt-cucumber" onclick="toggleOpt('cucumber')">🥒 Cucumber</button>
-        <button class="opt-btn" id="opt-ketchup" onclick="toggleOpt('ketchup')">🫙 Ketchup</button>
-        <button class="opt-btn" id="opt-bbq" onclick="toggleOpt('bbq')">🫙 BBQ sauce</button>
-        <button class="opt-btn" id="opt-burger-sauce" onclick="toggleOpt('burger-sauce')">🫙 Burger sauce</button>
-        <button class="opt-btn" id="opt-no-bun" onclick="toggleOpt('no-bun')">🚫 No bun</button>
+        <button class="opt-btn double" id="opt-double" onclick="toggleOpt('double')">â¬ï¸ Double up (+Â£5)</button>
+        <button class="opt-btn" id="opt-cheese" onclick="toggleOpt('cheese')">ð§ Cheese</button>
+        <button class="opt-btn" id="opt-special-cheese" onclick="toggleOpt('special-cheese')">ð§â¨ Special cheese</button>
+        <button class="opt-btn" id="opt-onions" onclick="toggleOpt('onions')">ð§ Caramelised onions</button>
+        <button class="opt-btn" id="opt-crispy-onions" onclick="toggleOpt('crispy-onions')">ð§ð¥ Crispy fried onions</button>
+        <button class="opt-btn" id="opt-lettuce" onclick="toggleOpt('lettuce')">ð¥¬ Lettuce</button>
+        <button class="opt-btn" id="opt-tomato" onclick="toggleOpt('tomato')">ð Tomato</button>
+        <button class="opt-btn" id="opt-cucumber" onclick="toggleOpt('cucumber')">ð¥ Cucumber</button>
+        <button class="opt-btn" id="opt-ketchup" onclick="toggleOpt('ketchup')">ð« Ketchup</button>
+        <button class="opt-btn" id="opt-bbq" onclick="toggleOpt('bbq')">ð« BBQ sauce</button>
+        <button class="opt-btn" id="opt-burger-sauce" onclick="toggleOpt('burger-sauce')">ð« Burger sauce</button>
+        <button class="opt-btn" id="opt-no-bun" onclick="toggleOpt('no-bun')">ð« No bun</button>
       </div>
     </div>
 
-    <div class="section-label">🍟 Sides</div>
+    <div class="section-label">ð Sides</div>
     <div class="menu-item" id="item-fries" onclick="toggleItem('fries')">
-      <div class="menu-item-icon">🍟</div>
-      <div class="menu-item-info"><div class="menu-item-name">Fries</div><div class="menu-item-price">£5</div></div>
-      <div class="menu-item-check" id="fries-check">✓</div>
+      <div class="menu-item-icon">ð</div>
+      <div class="menu-item-info"><div class="menu-item-name">Fries</div><div class="menu-item-price">Â£5</div></div>
+      <div class="menu-item-check" id="fries-check">â</div>
     </div>
 
-    <div class="section-label">🥤 Soft Drinks</div>
+    <div class="section-label">ð¥¤ Soft Drinks</div>
     <div class="menu-item" id="item-pepsi" onclick="toggleItem('pepsi')">
-      <div class="menu-item-icon">🥤</div>
-      <div class="menu-item-info"><div class="menu-item-name">Pepsi Max</div><div class="menu-item-price">£5</div></div>
-      <div class="menu-item-check" id="pepsi-check">✓</div>
+      <div class="menu-item-icon">ð¥¤</div>
+      <div class="menu-item-info"><div class="menu-item-name">Pepsi Max</div><div class="menu-item-price">Â£5</div></div>
+      <div class="menu-item-check" id="pepsi-check">â</div>
     </div>
     <div class="menu-item" id="item-sparkling" onclick="toggleItem('sparkling')">
-      <div class="menu-item-icon">💧</div>
-      <div class="menu-item-info"><div class="menu-item-name">Sparkling Water</div><div class="menu-item-price">£5</div></div>
-      <div class="menu-item-check" id="sparkling-check">✓</div>
+      <div class="menu-item-icon">ð§</div>
+      <div class="menu-item-info"><div class="menu-item-name">Sparkling Water</div><div class="menu-item-price">Â£5</div></div>
+      <div class="menu-item-check" id="sparkling-check">â</div>
     </div>
     <div class="menu-item" id="item-uisce" onclick="toggleItem('uisce')">
-      <div class="menu-item-icon">🌊</div>
-      <div class="menu-item-info"><div class="menu-item-name">Uisce Éireann</div><div class="menu-item-price">£5</div></div>
-      <div class="menu-item-check" id="uisce-check">✓</div>
+      <div class="menu-item-icon">ð</div>
+      <div class="menu-item-info"><div class="menu-item-name">Uisce Ãireann</div><div class="menu-item-price">Â£5</div></div>
+      <div class="menu-item-check" id="uisce-check">â</div>
     </div>
     <div class="menu-item" id="item-bainne" onclick="toggleItem('bainne')">
-      <div class="menu-item-icon">🥛</div>
-      <div class="menu-item-info"><div class="menu-item-name">Cotteswold Dairy Bainne</div><div class="menu-item-price">£5</div></div>
-      <div class="menu-item-check" id="bainne-check">✓</div>
+      <div class="menu-item-icon">ð¥</div>
+      <div class="menu-item-info"><div class="menu-item-name">Cotteswold Dairy Bainne</div><div class="menu-item-price">Â£5</div></div>
+      <div class="menu-item-check" id="bainne-check">â</div>
     </div>
     <div class="menu-item" id="item-cappuccino" onclick="toggleItem('cappuccino')">
-      <div class="menu-item-icon">☕</div>
-      <div class="menu-item-info"><div class="menu-item-name">Cappuccino</div><div class="menu-item-price">£5</div></div>
-      <div class="menu-item-check" id="cappuccino-check">✓</div>
+      <div class="menu-item-icon">â</div>
+      <div class="menu-item-info"><div class="menu-item-name">Cappuccino</div><div class="menu-item-price">Â£5</div></div>
+      <div class="menu-item-check" id="cappuccino-check">â</div>
     </div>
     <div class="menu-item" id="item-tea" onclick="toggleItem('tea')">
-      <div class="menu-item-icon">🍵</div>
-      <div class="menu-item-info"><div class="menu-item-name">Tea / Tae</div><div class="menu-item-price">£5</div></div>
-      <div class="menu-item-check" id="tea-check">✓</div>
+      <div class="menu-item-icon">ðµ</div>
+      <div class="menu-item-info"><div class="menu-item-name">Tea / Tae</div><div class="menu-item-price">Â£5</div></div>
+      <div class="menu-item-check" id="tea-check">â</div>
     </div>
     <div class="menu-item" id="item-babycino" onclick="toggleItem('babycino')">
-      <div class="menu-item-icon">🍼</div>
-      <div class="menu-item-info"><div class="menu-item-name">Babycino</div><div class="menu-item-price">£5</div></div>
-      <div class="menu-item-check" id="babycino-check">✓</div>
+      <div class="menu-item-icon">ð¼</div>
+      <div class="menu-item-info"><div class="menu-item-name">Babycino</div><div class="menu-item-price">Â£5</div></div>
+      <div class="menu-item-check" id="babycino-check">â</div>
     </div>
     <div class="menu-item" id="item-babycino-cacao" onclick="toggleItem('babycino-cacao')">
-      <div class="menu-item-icon">🍫</div>
-      <div class="menu-item-info"><div class="menu-item-name">Babycino con Cacao</div><div class="menu-item-price">£5</div></div>
-      <div class="menu-item-check" id="babycino-cacao-check">✓</div>
+      <div class="menu-item-icon">ð«</div>
+      <div class="menu-item-info"><div class="menu-item-name">Babycino con Cacao</div><div class="menu-item-price">Â£5</div></div>
+      <div class="menu-item-check" id="babycino-cacao-check">â</div>
     </div>
 
-    <div class="section-label">🍺 Alcoholic Drinks <span class="age-badge">18+ only</span></div>
-    <div class="age-warning">🔞 You must be 18 or over to order alcohol. By selecting an alcoholic drink you confirm you meet this requirement.</div>
+    <div class="section-label">ðº Alcoholic Drinks <span class="age-badge">18+ only</span></div>
+    <div class="age-warning">ð You must be 18 or over to order alcohol. By selecting an alcoholic drink you confirm you meet this requirement.</div>
     <div class="menu-item" id="item-beer" onclick="toggleItem('beer')">
-      <div class="menu-item-icon">🍺</div>
-      <div class="menu-item-info"><div class="menu-item-name">Beer</div><div class="menu-item-price">£8</div></div>
-      <div class="menu-item-check" id="beer-check">✓</div>
+      <div class="menu-item-icon">ðº</div>
+      <div class="menu-item-info"><div class="menu-item-name">Beer</div><div class="menu-item-price">Â£8</div></div>
+      <div class="menu-item-check" id="beer-check">â</div>
     </div>
     <div class="menu-item" id="item-wine" onclick="toggleItem('wine')">
-      <div class="menu-item-icon">🍷</div>
-      <div class="menu-item-info"><div class="menu-item-name">Wine</div><div class="menu-item-price">£8</div></div>
-      <div class="menu-item-check" id="wine-check">✓</div>
+      <div class="menu-item-icon">ð·</div>
+      <div class="menu-item-info"><div class="menu-item-name">Wine</div><div class="menu-item-price">Â£8</div></div>
+      <div class="menu-item-check" id="wine-check">â</div>
     </div>
     <div class="menu-item" id="item-prosecco" onclick="toggleItem('prosecco')">
-      <div class="menu-item-icon">🥂</div>
-      <div class="menu-item-info"><div class="menu-item-name">Prosecco</div><div class="menu-item-price">£8</div></div>
-      <div class="menu-item-check" id="prosecco-check">✓</div>
+      <div class="menu-item-icon">ð¥</div>
+      <div class="menu-item-info"><div class="menu-item-name">Prosecco</div><div class="menu-item-price">Â£8</div></div>
+      <div class="menu-item-check" id="prosecco-check">â</div>
     </div>
     <div class="menu-item" id="item-gin" onclick="toggleItem('gin')">
-      <div class="menu-item-icon">🍸</div>
-      <div class="menu-item-info"><div class="menu-item-name">Gin &amp; Tonic</div><div class="menu-item-price">£8</div></div>
-      <div class="menu-item-check" id="gin-check">✓</div>
+      <div class="menu-item-icon">ð¸</div>
+      <div class="menu-item-info"><div class="menu-item-name">Gin &amp; Tonic</div><div class="menu-item-price">Â£8</div></div>
+      <div class="menu-item-check" id="gin-check">â</div>
     </div>
     <div class="menu-item" id="item-champagne" onclick="toggleItem('champagne')">
-      <div class="menu-item-icon">🍾</div>
-      <div class="menu-item-info"><div class="menu-item-name">Champagne</div><div class="menu-item-price">£12</div></div>
-      <div class="menu-item-check" id="champagne-check">✓</div>
+      <div class="menu-item-icon">ð¾</div>
+      <div class="menu-item-info"><div class="menu-item-name">Champagne</div><div class="menu-item-price">Â£12</div></div>
+      <div class="menu-item-check" id="champagne-check">â</div>
     </div>
 
     <div class="order-bar" id="order-bar">
@@ -619,25 +626,25 @@ body {
         <div class="order-bar-name" id="bar-name"></div>
         <div class="order-bar-total" id="bar-total"></div>
       </div>
-      <button class="btn-checkout" onclick="goToCheckout()">Review →</button>
+      <button class="btn-checkout" onclick="goToCheckout()">Review â</button>
     </div>
   </div>
 
   <!-- CHECKOUT -->
   <div class="screen" id="screen-checkout">
-    <button class="btn-back" onclick="backToMenu()">← Back to menu</button>
+    <button class="btn-back" onclick="backToMenu()">â Back to menu</button>
     <div class="orders-list" id="orders-list"></div>
     <button class="btn-add-another" onclick="addAnotherOrder()">+ Add another person's order</button>
     <div style="margin-top:24px;" id="payment-section"></div>
     <button class="btn-primary" id="btn-place" onclick="placeOrder()" style="margin-top:16px; display:none;">
-      Place All Orders 🍔
+      Place All Orders ð
     </button>
   </div>
 
   <!-- CONFIRM -->
   <div class="screen" id="screen-confirm">
     <div class="confirm-screen">
-      <span class="confirm-icon">🎉</span>
+      <span class="confirm-icon">ð</span>
       <div class="confirm-title">Order Placed!</div>
       <div class="confirm-order-num-box">
         <div class="confirm-order-label">Order number</div>
@@ -646,19 +653,19 @@ body {
       <div class="confirm-collect-box" id="confirm-collect"></div>
       <div class="confirm-sending" id="confirm-sending"></div>
       <div class="confirm-msg" id="confirm-msg"></div>
-      <button class="btn-primary" onclick="startFresh()">New Order 🍔</button>
+      <button class="btn-primary" onclick="startFresh()">New Order ð</button>
     </div>
   </div>
 </div>
 
 <script>
-// ── CONFIG ───────────────────────────────────────────────
+// ââ CONFIG âââââââââââââââââââââââââââââââââââââââââââââââ
 const EMAILJS_PUBLIC_KEY  = 'BTx2QQ9LJmecT1zS3';
 const EMAILJS_SERVICE_ID  = 'service_xisbuc2';
 const EMAILJS_KITCHEN_TPL = 'template_kw435zb';
 const EMAILJS_RECEIPT_TPL = 'template_81yy0pc';
 
-// ── PIN ──────────────────────────────────────────────────
+// ââ PIN ââââââââââââââââââââââââââââââââââââââââââââââââââ
 const PIN = '2019';
 let pinEntry = '';
 function pinPress(d) {
@@ -680,13 +687,13 @@ function checkPin() {
       emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
     }, 400);
   } else {
-    document.getElementById('pin-error').textContent='Wrong code — try again';
+    document.getElementById('pin-error').textContent='Wrong code â try again';
     pinEntry=''; updateDots();
     setTimeout(()=>document.getElementById('pin-error').textContent='', 2000);
   }
 }
 
-// ── STATE ────────────────────────────────────────────────
+// ââ STATE ââââââââââââââââââââââââââââââââââââââââââââââââ
 let currentName = '';
 let currentOrder = { burger:false, options:{}, fries:false, drinks:[] };
 let allOrders = [];
@@ -702,19 +709,19 @@ const ALCO_DRINKS = ['beer','wine','prosecco','gin','champagne'];
 const ALL_DRINKS  = [...SOFT_DRINKS, ...ALCO_DRINKS];
 
 const DRINK_META = {
-  'pepsi':          { name:'Pepsi Max',              icon:'🥤', price:5 },
-  'sparkling':      { name:'Sparkling Water',        icon:'💧', price:5 },
-  'uisce':          { name:'Uisce Éireann',           icon:'🌊', price:5 },
-  'bainne':         { name:'Cotteswold Dairy Bainne',icon:'🥛', price:5 },
-  'cappuccino':     { name:'Cappuccino',              icon:'☕', price:5 },
-  'tea':            { name:'Tea / Tae',               icon:'🍵', price:5 },
-  'babycino':       { name:'Babycino',                icon:'🍼', price:5 },
-  'babycino-cacao': { name:'Babycino con Cacao',      icon:'🍫', price:5 },
-  'beer':           { name:'Beer',                    icon:'🍺', price:8 },
-  'wine':           { name:'Wine',                    icon:'🍷', price:8 },
-  'prosecco':       { name:'Prosecco',                icon:'🥂', price:8 },
-  'gin':            { name:'Gin & Tonic',             icon:'🍸', price:8 },
-  'champagne':      { name:'Champagne',               icon:'🍾', price:12 },
+  'pepsi':          { name:'Pepsi Max',              icon:'ð¥¤', price:5 },
+  'sparkling':      { name:'Sparkling Water',        icon:'ð§', price:5 },
+  'uisce':          { name:'Uisce Ãireann',           icon:'ð', price:5 },
+  'bainne':         { name:'Cotteswold Dairy Bainne',icon:'ð¥', price:5 },
+  'cappuccino':     { name:'Cappuccino',              icon:'â', price:5 },
+  'tea':            { name:'Tea / Tae',               icon:'ðµ', price:5 },
+  'babycino':       { name:'Babycino',                icon:'ð¼', price:5 },
+  'babycino-cacao': { name:'Babycino con Cacao',      icon:'ð«', price:5 },
+  'beer':           { name:'Beer',                    icon:'ðº', price:8 },
+  'wine':           { name:'Wine',                    icon:'ð·', price:8 },
+  'prosecco':       { name:'Prosecco',                icon:'ð¥', price:8 },
+  'gin':            { name:'Gin & Tonic',             icon:'ð¸', price:8 },
+  'champagne':      { name:'Champagne',               icon:'ð¾', price:12 },
 };
 const OPT_NAMES = {
   'double':'Double up','cheese':'Cheese','special-cheese':'Special cheese',
@@ -723,7 +730,7 @@ const OPT_NAMES = {
   'bbq':'BBQ sauce','burger-sauce':'Burger sauce','no-bun':'No bun'
 };
 
-// ── NAME ─────────────────────────────────────────────────
+// ââ NAME âââââââââââââââââââââââââââââââââââââââââââââââââ
 document.getElementById('name-input').addEventListener('keydown', e=>{ if(e.key==='Enter') startOrder(); });
 function startOrder() {
   const v = document.getElementById('name-input').value.trim();
@@ -734,7 +741,7 @@ function startOrder() {
   showScreen('screen-menu'); renderMenu(); updateOrderBar();
 }
 
-// ── MENU ─────────────────────────────────────────────────
+// ââ MENU âââââââââââââââââââââââââââââââââââââââââââââââââ
 function toggleBurger() {
   currentOrder.burger = !currentOrder.burger;
   if(!currentOrder.burger) currentOrder.options={};
@@ -774,10 +781,10 @@ function updateOrderBar() {
   const has=currentOrder.burger||currentOrder.fries||currentOrder.drinks.length>0;
   document.getElementById('order-bar').classList.toggle('visible', has);
   document.getElementById('bar-name').textContent=currentName+"'s order";
-  document.getElementById('bar-total').textContent=`£${total} = ${total}p`;
+  document.getElementById('bar-total').textContent=`Â£${total} = ${total}p`;
 }
 
-// ── CHECKOUT ─────────────────────────────────────────────
+// ââ CHECKOUT âââââââââââââââââââââââââââââââââââââââââââââ
 function goToCheckout() {
   const o={name:currentName, burger:currentOrder.burger, options:{...currentOrder.options},
            fries:currentOrder.fries, drinks:[...currentOrder.drinks], total:calcTotal(currentOrder)};
@@ -796,43 +803,45 @@ function renderCheckout() {
     if(order.burger){
       const bt=15+(order.options['double']?5:0);
       const opts=Object.keys(order.options).filter(k=>order.options[k]&&k!=='double').map(k=>OPT_NAMES[k]).join(', ');
-      lines+=`<div class="order-line"><div class="order-line-name">🍔 ${order.options['double']?'Double ':''}Beef Burger
-        ${opts?`<div class="order-line-opts">${opts}</div>`:''}</div><div class="order-line-price">£${bt}</div></div>`;
+      lines+=`<div class="order-line"><div class="order-line-name">ð ${order.options['double']?'Double ':''}Beef Burger
+        ${opts?`<div class="order-line-opts">${opts}</div>`:''}</div><div class="order-line-price">Â£${bt}</div></div>`;
     }
-    if(order.fries) lines+=`<div class="order-line"><div class="order-line-name">🍟 Fries</div><div class="order-line-price">£5</div></div>`;
+    if(order.fries) lines+=`<div class="order-line"><div class="order-line-name">ð Fries</div><div class="order-line-price">Â£5</div></div>`;
     order.drinks.forEach(d=>{
       const m=DRINK_META[d];
-      lines+=`<div class="order-line"><div class="order-line-name">${m.icon} ${m.name}</div><div class="order-line-price">£${m.price}</div></div>`;
+      lines+=`<div class="order-line"><div class="order-line-name">${m.icon} ${m.name}</div><div class="order-line-price">Â£${m.price}</div></div>`;
     });
     if(!order.burger&&!order.fries&&order.drinks.length===0)
       lines+=`<div class="order-line"><div class="order-line-name" style="color:var(--muted)">Nothing selected</div></div>`;
     card.innerHTML<`<div class="order-card-name">${order.name}</div>${lines}
-      <div class="order-total"><span>Total</span><span>£${order.total}</span></div>`;
+      <div class="order-total"><span>Total</span><span>Â£${order.total}</span></div>`;
     listEl.appendChild(card);
   });
 
   // Discount calc
   const discountAmt = appliedDiscount > 0 ? Math.round(grand * appliedDiscount / 100) : 0;
   const finalTotal = grand - discountAmt;
-  const finalPence = finalTotal;
+  // Minimum charge: Â£1.00 real money = 100p Scullery money (unless free)
+  const minimumApplied = finalTotal > 0 && finalTotal < 100;
+  const finalPence = finalTotal === 0 ? 0 : Math.max(finalTotal, 100);
 
   const couponVal = appliedCode || '';
 
   document.getElementById('payment-section').innerHTML=`
     <!-- COUPON -->
     <div class="coupon-box">
-      <h4>🎟️ Coupon Code</h4>
+      <h4>ðï¸ Coupon Code</h4>
       <div class="coupon-row">
         <input class="coupon-input" id="coupon-input" placeholder="Enter code..." maxlength="10" value="${couponVal}" />
         <button class="coupon-apply" onclick="applyCode()">Apply</button>
       </div>
-      <div class="coupon-msg ${appliedDiscount>0?'ok':''}" id="coupon-msg">${appliedDiscount>0?(appliedDiscount===100?'🎉 100% off — this one\'s on the house!':'✅ '+appliedDiscount+'% discount applied!'):''}</div>
+      <div class="coupon-msg ${appliedDiscount>0?'ok':''}" id="coupon-msg">${appliedDiscount>0?(appliedDiscount===100?'ð 100% off â this one\'s on the house!':'â '+appliedDiscount+'% discount applied!'):''}</div>
     </div>
 
     <!-- MEMBERSHIP -->
     <div class="member-box">
-      <h4>🏅 Family Membership</h4>
-      <p>Are you a member? Enter your NS&I membership number for a chance to win £50 on the Family NS&I draw!</p>
+      <h4>ð Family Membership</h4>
+      <p>Are you a member? Enter your NS&I membership number for a chance to win Â£50 on the Family NS&I draw!</p>
       <div class="member-toggle">
         <button class="member-btn ${isMember===true?'active':''}" id="mb-yes" onclick="setMember(true)">Yes, I'm a member</button>
         <button class="member-btn ${isMember===false?'active':''}" id="mb-no" onclick="setMember(false)">No thanks</button>
@@ -844,14 +853,15 @@ function renderCheckout() {
       </div>
     </div>
 
-    <div class="currency-bubble">💱 Exchange rate: <span>£1 = 1p</span> — grand total: <span>£${grand}</span>${discountAmt>0?` minus <span>£${discountAmt}</span> discount`:''} = you owe <span>${finalPence}p</span></div>
+    <div class="currency-bubble">ð± Exchange rate: <span>Â£1 = 1p</span> â grand total: <span>Â£${grand}</span>${discountAmt>0?` minus <span>Â£${discountAmt}</span> discount`:''} = you owe <span>${finalPence}p</span>${minimumApplied?' <strong>(minimum charge applied)</strong>':''}</div>
+    ${minimumApplied?`<div style="background:rgba(251,191,36,0.15);border:1px solid #f59e0b;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;color:#fbbf24;text-align:center;">â ï¸ Minimum charge of Â£1.00 applies â your order is below the real-money minimum.</div>`:''}
     <div class="payment-card">
       <div class="payment-chip"></div>
       <div class="payment-amount-row">
         <div class="payment-pence">${finalPence}p</div>
-        <div class="payment-pounds">${finalTotal===0?'Free! 🎉':'£'+finalTotal+' in Scullery money'}</div>
+        <div class="payment-pounds">${finalTotal===0?'Free! ð':'Â£'+finalPence+' in Scullery money'}</div>
       </div>
-      ${discountAmt>0?`<div style="background:rgba(74,222,128,0.1);border:1px solid #16a34a;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:0.82rem;color:#4ade80;font-weight:700;">✅ Code <strong>${appliedCode}</strong> — saving £${discountAmt} (${appliedDiscount}% off)</div>`:''}
+      ${discountAmt>0?`<div style="background:rgba(74,222,128,0.1);border:1px solid #16a34a;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:0.82rem;color:#4ade80;font-weight:700;">â Code <strong>${appliedCode}</strong> â saving Â£${discountAmt} (${appliedDiscount}% off)</div>`:''}
       ${finalTotal>0?`<div class="payment-band">
         <div class="payment-field">
           <div class="payment-field-label">Sort Code</div>
@@ -863,10 +873,13 @@ function renderCheckout() {
         </div>
       </div>
       <div style="margin-top:14px;text-align:center;"><a href="https://monzo.me/danielscullane/${(finalPence/100).toFixed(2)}?d=The+Scullery" target="_blank" rel="noopener" style="display:inline-block;background:#ff4c41;color:#fff;font-family:'Norwester',sans-serif;font-size:1rem;letter-spacing:0.08em;padding:12px 28px;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(255,76,65,0.4);">Pay Now</a></div>
-      <div class="payment-note">⚠️ Order prepared only after payment is received</div>`:'<div class="payment-note" style="font-size:1rem;opacity:1;color:#4ade80;font-weight:800;">Nothing to pay — enjoy! 🎉</div>'}
+      <div class="payment-note">â ï¸ Order prepared only after payment is received</div>`:'<div class="payment-note" style="font-size:1rem;opacity:1;color:#4ade80;font-weight:800;">Nothing to pay â enjoy! ð</div>'}
     </div>`;
 
-  document.getElementById('btn-place').style.display='block';
+  const placeBtn = document.getElementById('btn-place');
+  placeBtn.style.display='block';
+  placeBtn.disabled=false;
+  placeBtn.textContent='Place All Orders ð';
 }
 function backToMenu() {
   const ex=allOrders.find(o=>o.name===currentName);
@@ -879,7 +892,7 @@ function addAnotherOrder() {
   renderMenu(); showScreen('screen-name');
 }
 
-// ── COUPON ───────────────────────────────────────────────
+// ââ COUPON âââââââââââââââââââââââââââââââââââââââââââââââ
 function applyCode() {
   const raw = document.getElementById('coupon-input').value.trim().toUpperCase();
   const msgEl = document.getElementById('coupon-msg');
@@ -887,16 +900,16 @@ function applyCode() {
   if (COUPONS[raw] !== undefined) {
     appliedDiscount = COUPONS[raw]; appliedCode = raw;
     const pct = appliedDiscount;
-    msgEl.textContent = pct===100 ? '🎉 100% off — this one\'s on the house!' : `✅ ${pct}% discount applied!`;
+    msgEl.textContent = pct===100 ? 'ð 100% off â this one\'s on the house!' : `â ${pct}% discount applied!`;
     msgEl.className='coupon-msg ok';
     renderCheckout();
   } else {
-    msgEl.textContent='❌ Invalid code — try again'; msgEl.className='coupon-msg err';
+    msgEl.textContent='â Invalid code â try again'; msgEl.className='coupon-msg err';
     appliedDiscount=0; appliedCode=''; renderCheckout();
   }
 }
 
-// ── MEMBERSHIP ───────────────────────────────────────────
+// ââ MEMBERSHIP âââââââââââââââââââââââââââââââââââââââââââ
 function setMember(val) {
   isMember = val;
   document.getElementById('mb-yes').classList.toggle('active', val===true);
@@ -904,63 +917,65 @@ function setMember(val) {
   document.getElementById('member-num-section').style.display = val ? 'block' : 'none';
 }
 
-// ── PLACE ORDER ──────────────────────────────────────────
+// ââ PLACE ORDER ââââââââââââââââââââââââââââââââââââââââââ
 function genOrderNum() {
   return String(Math.floor(Math.random()*911)+1).padStart(3,'0');
 }
 function placeOrder() {
   const btn=document.getElementById('btn-place');
-  btn.disabled=true; btn.textContent='Sending…';
+  btn.disabled=true; btn.textContent='Sendingâ¦';
   const names=allOrders.map(o=>o.name);
   const nameStr=names.length===1?names[0]:names.slice(0,-1).join(', ')+' & '+names[names.length-1];
   const grand=allOrders.reduce((s,o)=>s+o.total,0);
   const discountAmt = appliedDiscount>0 ? Math.round(grand*appliedDiscount/100) : 0;
-  const finalTotal = grand - discountAmt;
+  const finalTotalRaw = grand - discountAmt;
+  const finalTotal = finalTotalRaw === 0 ? 0 : Math.max(finalTotalRaw, 100);
+  const minimumApplied = finalTotalRaw > 0 && finalTotalRaw < 100;
   memberNumber = document.getElementById('member-input') ? document.getElementById('member-input').value.trim() : memberNumber;
   const now=new Date().toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'});
   const orderNum=genOrderNum();
   const collectTime=(()=>{const d=new Date();d.setMinutes(d.getMinutes()+20);return d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});})();
 
-  let kitchenText=`THE SCULLERY — KITCHEN ORDER\n${now}\nORDER #${orderNum} — COLLECT AT ${collectTime}\n${'─'.repeat(30)}\n\n`;
+  let kitchenText=`THE SCULLERY â KITCHEN ORDER\n${now}\nORDER #${orderNum} â COLLECT AT ${collectTime}\n${'â'.repeat(30)}\n\n`;
   allOrders.forEach(o=>{
     kitchenText+=`${o.name.toUpperCase()}\n`;
-    if(o.burger){ const opts=Object.keys(o.options).filter(k=>o.options[k]); const optStr=opts.length?' — '+opts.map(k=>OPT_NAMES[k]).join(', '):''; kitchenText+=`  🍔 ${o.options['double']?'DOUBLE ':''}Beef Burger${optStr}\n`; }
-    if(o.fries) kitchenText+=`  🍟 Fries\n`;
-    o.drinks.forEach(d=>kitchenText+=`  ${DRINK_META[d].icon} ${DRINK_META[d].name} — £${DRINK_META[d].price}\n`);
-    kitchenText+=`  Subtotal: £${o.total} (${o.total}p)\n\n`;
+    if(o.burger){ const opts=Object.keys(o.options).filter(k=>o.options[k]); const optStr=opts.length?' â '+opts.map(k=>OPT_NAMES[k]).join(', '):''; kitchenText+=`  ð ${o.options['double']?'DOUBLE ':''}Beef Burger${optStr}\n`; }
+    if(o.fries) kitchenText+=`  ð Fries\n`;
+    o.drinks.forEach(d=>kitchenText+=`  ${DRINK_META[d].icon} ${DRINK_META[d].name} â Â£${DRINK_META[d].price}\n`);
+    kitchenText+=`  Subtotal: Â£${o.total} (${o.total}p)\n\n`;
   });
-  kitchenText+=`${'─'.repeat(30)}\nGROSS TOTAL: £${grand}\n`;
-  if(discountAmt>0) kitchenText+=`DISCOUNT (${appliedCode}): -£${discountAmt}\n`;
-  kitchenText+=`AMOUNT DUE: £${finalTotal} = ${finalTotal}p\n`;
+  kitchenText+=`${'â'.repeat(30)}\nGROSS TOTAL: Â£${grand}\n`;
+  if(discountAmt>0) kitchenText+=`DISCOUNT (${appliedCode}): -Â£${discountAmt}\n`;
+  kitchenText+=`AMOUNT DUE: Â£${finalTotal} = ${finalTotal}p${minimumApplied?' (minimum Â£1 applied)':''}\n`;
   if(isMember&&memberNumber) kitchenText+=`NS&I Member: ${memberNumber}\n`;
   kitchenText+=`Payment: 04-00-04 / 17691624\n`;
 
   let receiptRows='';
   allOrders.forEach(o=>{
     receiptRows+=`<tr><td colspan="2" style="padding:12px 0 4px;font-weight:800;font-size:1rem;color:#9b1c1c;border-top:2px solid #fecaca;">${o.name}</td></tr>`;
-    if(o.burger){const opts=Object.keys(o.options).filter(k=>o.options[k]);const bt=15+(o.options['double']?5:0);receiptRows+=`<tr><td style="padding:4px 0">🍔 ${o.options['double']?'Double ':''}Burger${opts.length?'<br><span style="font-size:0.8em;color:#78716c">'+opts.map(k=>OPT_NAMES[k]).join(', ')+'</span>':''}</td><td style="text-align:right;font-weight:700">£${bt}</td></tr>`;}
-    if(o.fries) receiptRows+=`<tr><td>🍟 Fries</td><td style="text-align:right;font-weight:700">£5</td></tr>`;
-    o.drinks.forEach(d=>{const m=DRINK_META[d];receiptRows+=`<tr><td>${m.icon} ${m.name}</td><td style="text-align:right;font-weight:700">£${m.price}</td></tr>`;});
-    receiptRows+=`<tr><td style="color:#78716c;font-size:0.9em">Subtotal</td><td style="text-align:right;color:#78716c;font-size:0.9em">£${o.total}</td></tr>`;
+    if(o.burger){const opts=Object.keys(o.options).filter(k=>o.options[k]);const bt=15+(o.options['double']?5:0);receiptRows+=`<tr><td style="padding:4px 0">ð ${o.options['double']?'Double ':''}Burger${opts.length?'<br><span style="font-size:0.8em;color:#78716c">'+opts.map(k=>OPT_NAMES[k]).join(', ')+'</span>':''}</td><td style="text-align:right;font-weight:700">Â£${bt}</td></tr>`;}
+    if(o.fries) receiptRows+=`<tr><td>ð Fries</td><td style="text-align:right;font-weight:700">Â£5</td></tr>`;
+    o.drinks.forEach(d=>{const m=DRINK_META[d];receiptRows+=`<tr><td>${m.icon} ${m.name}</td><td style="text-align:right;font-weight:700">Â£${m.price}</td></tr>`;});
+    receiptRows+=`<tr><td style="color:#78716c;font-size:0.9em">Subtotal</td><td style="text-align:right;color:#78716c;font-size:0.9em">Â£${o.total}</td></tr>`;
   });
 
-  const discountRow = discountAmt>0 ? `<tr><td style="color:#16a34a">🎟️ Discount (${appliedCode})</td><td style="text-align:right;color:#16a34a;font-weight:700">-£${discountAmt}</td></tr>` : '';
-  const memberRow = (isMember&&memberNumber) ? `<tr><td colspan="2" style="padding:10px 0 0;font-size:0.82rem;color:#78716c;">🏅 NS&I Membership: <strong>${memberNumber}</strong> — entered for the £50 draw!</td></tr>` : '';
-  const receiptHTML=`<div style="font-family:'Segoe UI',sans-serif;max-width:480px;margin:0 auto;background:#fff9f9;border:2px solid #fecaca;border-radius:16px;overflow:hidden;"><div style="background:linear-gradient(135deg,#9b1c1c,#7f1d1d);padding:28px 24px;text-align:center;"><div style="font-size:3rem;margin-bottom:4px;">🍔</div><div style="font-size:1.6rem;font-weight:900;color:#fef9f9;letter-spacing:0.08em;text-transform:uppercase;">The Scullery</div><div style="color:#fca5a5;font-size:0.85rem;margin-top:4px;">${now}</div><div style="margin-top:12px;background:rgba(255,255,255,0.15);border-radius:10px;padding:10px 16px;display:inline-block;"><div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:#fecaca;font-weight:700;">Order Number</div><div style="font-size:2rem;font-weight:900;color:#fff;letter-spacing:0.1em;">#${orderNum}</div></div></div><div style="background:#fef2f2;border-bottom:1px solid #fecaca;padding:14px 24px;text-align:center;"><div style="font-size:0.8rem;color:#9b1c1c;font-weight:700;">⏱️ Please collect from the collection area at <strong>${collectTime}</strong></div><div style="font-size:0.75rem;color:#b91c1c;margin-top:2px;">That's approximately 20 minutes from now</div></div><div style="padding:20px 24px;"><table style="width:100%;border-collapse:collapse;font-size:0.95rem;color:#1c1917;">${receiptRows}${discountRow}<tr><td colspan="2" style="padding-top:16px;border-top:3px solid #9b1c1c;font-size:1.2rem;font-weight:900;color:#9b1c1c;">Amount Due: £${finalTotal}${discountAmt>0?` <span style="font-size:0.85rem;font-weight:600;color:#78716c;">(was £${grand})</span>`:''}</td></tr>${memberRow}</table><div style="margin-top:20px;background:#f0fdf4;border:2px solid #16a34a;border-radius:12px;padding:16px;text-align:center;"><div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:#15803d;font-weight:700;margin-bottom:4px;">Amount Due</div><div style="font-size:2rem;font-weight:900;color:#15803d;">${finalTotal===0?'Free! 🎉':finalTotal+'p'}</div>${finalTotal>0?`<div style="font-size:0.8rem;color:#166534;margin-top:4px;">Sort Code 04-00-04 · Account 17691624</div><div style="font-size:0.75rem;color:#166534;margin-top:2px;">(£1 = 1p exchange rate applies)</div>`:''}</div></div><div style="background:#fef2f2;padding:12px 24px;text-align:center;font-size:0.8rem;color:#9b1c1c;border-top:1px solid #fecaca;">Thank you for ordering at The Scullery 🍔🔥</div></div>`;
+  const discountRow = discountAmt>0 ? `<tr><td style="color:#16a34a">ðï¸ Discount (${appliedCode})</td><td style="text-align:right;color:#16a34a;font-weight:700">-Â£${discountAmt}</td></tr>` : '';
+  const memberRow = (isMember&&memberNumber) ? `<tr><td colspan="2" style="padding:10px 0 0;font-size:0.82rem;color:#78716c;">ð NS&I Membership: <strong>${memberNumber}</strong> â entered for the Â£50 draw!</td></tr>` : '';
+  const receiptHTML<`<div style="font-family:'Segoe UI',sans-serif;max-width:480px;margin:0 auto;background:#fff9f9;border:2px solid #fecaca;border-radius:16px;overflow:hidden;"><div style="background:linear-gradient(135deg,#9b1c1c,#7f1d1d);padding:28px 24px;text-align:center;"><div style="font-size:3rem;margin-bottom:4px;">ð</div><div style="font-size:1.6rem;font-weight:900;color:#fef9f9;letter-spacing:0.08em;text-transform:uppercase;">The Scullery</div><div style="color:#fca5a5;font-size:0.85rem;margin-top:4px;">${now}</div><div style="margin-top:12px;background:rgba(255,255,255,0.15);border-radius:10px;padding:10px 16px;display:inline-block;"><div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:#fecaca;font-weight:700;">Order Number</div><div style="font-size:2rem;font-weight:900;color:#fff;letter-spacing:0.1em;">#${orderNum}</div></div></div><div style="background:#fef2f2;border-bottom:1px solid #fecaca;padding:14px 24px;text-align:center;"><div style="font-size:0.8rem;color:#9b1c1c;font-weight:700;">â±ï¸ Please collect from the collection area at <strong>${collectTime}</strong></div><div style="font-size:0.75rem;color:#b91c1c;margin-top:2px;">That's approximately 20 minutes from now</div></div><div style="padding:20px 24px;"><table style="width:100%;border-collapse:collapse;font-size:0.95rem;color:#1c1917;">${receiptRows}${discountRow}<tr><td colspan="2" style="padding-top:16px;border-top:3px solid #9b1c1c;font-size:1.2rem;font-weight:900;color:#9b1c1c;">Amount Due: Â£${finalTotal}${discountAmt>0?` <span style="font-size:0.85rem;font-weight:600;color:#78716c;">(was Â£${grand})</span>`:''}|/td></tr>${memberRow}</table><div style="margin-top:20px;background:#f0fdf4;border:2px solid #16a34a;border-radius:12px;padding:16px;text-align:center;"><div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:#15803d;font-weight:700;margin-bottom:4px;">Amount Due</div><div style="font-size:2rem;font-weight:900;color:#15803d;">${finalTotal===0?'Free! ð':finalTotal+'p'}</div>${finalTotal>0?`<div style="font-size:0.8rem;color:#166534;margin-top:4px;">Sort Code 04-00-04 Â· Account 17691624</div><div style="font-size:0.75rem;color:#166534;margin-top:2px;">(Â£1 = 1p exchange rate applies)</div>`:''}</div></div><div style="background:#fef2f2;padding:12px 24px;text-align:center;font-size:0.8rem;color:#9b1c1c;border-top:1px solid #fecaca;">Thank you for ordering at The Scullery ðð¥</div></div>`;
 
   showScreen('screen-confirm');
   document.getElementById('confirm-order-num').textContent=`#${orderNum}`;
-  document.getElementById('confirm-collect').textContent=`Head to the collection area at ${collectTime} 🍔`;
-  document.getElementById('confirm-sending').textContent='Sending order to the kitchen…';
+  document.getElementById('confirm-collect').textContent=`Head to the collection area at ${collectTime} ð`;
+  document.getElementById('confirm-sending').textContent='Sending order to the kitchenâ¦';
   document.getElementById('confirm-msg').textContent=`Orders in for ${nameStr}. Pay up and your burgers will be ready in 20 minutes!`;
 
-  const params={order_time:now,names:nameStr,grand_total:`£${grand} (${grand}p)`,kitchen_text:kitchenText,receipt_html:receiptHTML,sort_code:'04-00-04',account:'17691624',order_num:orderNum,order_id:orderNum,collect_time:collectTime};
+  const params={order_time:now,names:nameStr,grand_total:`Â£${grand} (${grand}p)`,kitchen_text:kitchenText,receipt_html:receiptHTML,sort_code:'04-00-04',account:'17691624',order_num:orderNum,order_id:orderNum,collect_time:collectTime};
   Promise.allSettled([
     emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_KITCHEN_TPL,params),
     emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_RECEIPT_TPL,params)
   ]).then(results=>{
     const ok=results.every(r=>r.status==='fulfilled');
-    document.getElementById('confirm-sending').textContent=ok?'✅ Order sent to kitchen!':'⚠️ Emails couldn\'t be sent — shout to the chef!';
+    document.getElementById('confirm-sending').textContent=ok?'â Order sent to kitchen!':'â ï¸ Emails couldn\'t be sent â shout to the chef!';
   });
 }
 
