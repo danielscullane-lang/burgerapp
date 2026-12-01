@@ -954,7 +954,7 @@ function placeOrder() {
   document.getElementById('confirm-sending').textContent='Sending order to the kitchen…';
   document.getElementById('confirm-msg').textContent=`Orders in for ${nameStr}. Pay up and your burgers will be ready in 20 minutes!`;
 
-  const params={order_time:now,names:nameStr,grand_total:`£${grand} (${grand}p)`,kitchen_text:kitchenText,receipt_html:receiptHTML,sort_code:'04-00-04',account:'17691624',order_num:orderNum,collect_time:collectTime};
+  const params={order_time:now,names:nameStr,grand_total:`£${grand} (${grand}p)`,kitchen_text:kitchenText,receipt_html:receiptHTML,sort_code:'04-00-04',account:'17691624',order_num:orderNum,order_id:orderNum,collect_time:collectTime};
   Promise.allSettled([
     emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_KITCHEN_TPL,params),
     emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_RECEIPT_TPL,params)
