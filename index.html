@@ -655,8 +655,8 @@ body {
 // ── CONFIG ───────────────────────────────────────────────
 const EMAILJS_PUBLIC_KEY  = 'BTx2QQ9LJmecT1zS3';
 const EMAILJS_SERVICE_ID  = 'service_xisbuc2';
-const EMAILJS_KITCHEN_TPL = 'template_kitchen';
-const EMAILJS_RECEIPT_TPL = 'template_receipt';
+const EMAILJS_KITCHEN_TPL = 'template_kw435zb';
+const EMAILJS_RECEIPT_TPL = 'template_81yy0pc';
 
 // ── PIN ──────────────────────────────────────────────────
 const PIN = '2019';
@@ -806,7 +806,7 @@ function renderCheckout() {
     });
     if(!order.burger&&!order.fries&&order.drinks.length===0)
       lines+=`<div class="order-line"><div class="order-line-name" style="color:var(--muted)">Nothing selected</div></div>`;
-    card.innerHTML=`<div class="order-card-name">${order.name}</div>${lines}
+    card.innerHTML<`<div class="order-card-name">${order.name}</div>${lines}
       <div class="order-total"><span>Total</span><span>£${order.total}</span></div>`;
     listEl.appendChild(card);
   });
