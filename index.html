@@ -122,7 +122,121 @@ body {
 .name-input {
   width: 100%; padding: 14px 18px;
   border: 1px solid var(--border-gold); border-radius: 10px;
-  background: var(--card2); cursor: pointer; transition: all 0.15s;
+  background: var(--card2); color: var(--text);
+  font-size: 1.3rem; font-weight: 700; text-align: center;
+  font-family: 'Norwester', sans-serif; letter-spacing: 0.05em;
+  outline: none; margin-bottom: 16px;
+}
+.name-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212,175,55,0.15); }
+.name-input::placeholder { font-family: 'Segoe UI', sans-serif; font-size: 1rem; font-weight: 400; color: var(--muted); }
+
+/* ââ BUTTONS ââ */
+.btn-primary {
+  display: block; width: 100%; padding: 15px;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+  color: #fff; border: none; border-radius: 12px;
+  font-family: 'Norwester', sans-serif;
+  font-size: 1.1rem; letter-spacing: 0.08em;
+  cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(155,28,28,0.5); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-back {
+  background: none; border: 1px solid var(--border);
+  color: var(--muted); border-radius: 10px;
+  padding: 10px 20px; font-size: 0.9rem; font-weight: 600;
+  font-family: inherit; cursor: pointer; margin-bottom: 20px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.btn-back:hover { border-color: var(--gold-dim); color: var(--text); }
+
+.btn-add-another {
+  display: block; width: 100%;
+  background: none; border: 1px dashed var(--border);
+  color: var(--muted); border-radius: 12px;
+  padding: 14px; font-size: 0.95rem; font-weight: 600;
+  font-family: inherit; cursor: pointer; margin-top: 10px;
+  transition: all 0.15s;
+}
+.btn-add-another:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+/* ââ MENU ââ */
+.menu-greeting {
+  font-family: 'Norwester', sans-serif;
+  font-size: 1.3rem; color: var(--gold);
+  letter-spacing: 0.06em; text-align: center;
+  margin-bottom: 20px;
+}
+.section-label {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--gold-dim); font-weight: 700; margin: 24px 0 10px;
+  border-bottom: 1px solid var(--border-gold); padding-bottom: 6px;
+}
+.menu-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.menu-item:hover { border-color: var(--gold-dim); background: var(--card2); }
+.menu-item.selected { border-color: var(--gold); background: rgba(212,175,55,0.07); }
+.menu-item-icon { font-size: 1.8rem; flex-shrink: 0; width: 36px; text-align: center; }
+.menu-item-info { flex: 1; }
+.menu-item-name { font-weight: 700; font-size: 0.95rem; }
+.menu-item-price { font-size: 0.82rem; color: var(--gold-dim); font-weight: 600; margin-top: 2px; }
+.menu-item-check {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--border); background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: all 0.15s; flex-shrink: 0;
+  color: transparent;
+}
+.menu-item.selected .menu-item-check {
+  background: var(--gold); border-color: var(--gold); color: #000;
+}
+
+/* ââ DRINKS 18+ badge ââ */
+.age-badge {
+  display: inline-block;
+  background: rgba(155,28,28,0.3); border: 1px solid var(--primary);
+  color: #fca5a5; border-radius: 999px;
+  font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em;
+  padding: 2px 8px; margin-left: 6px; vertical-align: middle;
+  text-transform: uppercase;
+}
+.age-warning {
+  background: rgba(155,28,28,0.15);
+  border: 1px solid var(--primary-dark);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: #fca5a5;
+  margin-bottom: 10px;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* ââ BURGER OPTIONS ââ */
+.burger-options {
+  background: var(--card2); border: 1px solid var(--border);
+  border-top: none; border-radius: 0 0 12px 12px;
+  padding: 14px 16px; margin-top: -8px; margin-bottom: 8px;
+  display: none;
+}
+.burger-options.active { display: block; }
+.options-label { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.options-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+.opt-btn {
+  padding: 6px 13px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text); font-size: 0.82rem; font-weight: 600;
+  font-family: inherit; cursor: pointer; transition: all 0.15s;
 }
 .opt-btn:hover { border-color: var(--gold-dim); }
 .opt-btn.selected { background: var(--gold); border-color: var(--gold); color: #000; font-weight: 800; }
@@ -198,50 +312,6 @@ body {
   margin-bottom: 14px;
   position: relative;
   overflow: hidden;
-}
-.payment-card::before {
-  content: '';
-  position: absolute; top: -40px; right: -40px;
-  width: 180px; height: 180px;
-  background: radial-gradient(circle, rgba(22,163,74,0.15) 0%, transparent 70%);
-  pointer-events: none;
-}
-.payment-chip {
-  width: 44px; height: 32px;
-  background: linear-gradient(135deg, #d4af37, #a68c28);
-  border-radius: 6px; margin-bottom: 20px;
-  box-shadow: inset 0 1px 2px rgba(255,255,255,0.3);
-  position: relative;
-}
-.payment-chip::after {
-  content: '';
-  position: absolute; inset: 6px;
-  border: 1px solid rgba(0,0,0,0.2);
-  border-radius: 3px;
-}
-.payment-amount-row { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 20px; }
-.payment-pence {
-  font-family: 'Norwester', sans-serif;
-  font-size: 3.2rem; color: #fff; letter-spacing: 0.02em;
-  line-height: 1; text-shadow: 0 0 30px rgba(74,222,128,0.4);
-}
-.payment-pounds {
-  font-size: 1rem; color: #4ade80; font-weight: 600;
-  margin-bottom: 8px; opacity: 0.8;
-}
-.payment-band {
-  background: rgba(0,0,0,0.3);
-  border-radius: 10px; padding: 14px 16px;
-  display: flex; gap: 24px;
-}
-.payment-field { flex: 1; }
-.payment-field-label {
-  font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;
-  color: #4ade80; font-weight: 700; margin-bottom: 4px; opacity: 0.8;
-}
-.payment-field-value {
-  font-family: 'Norwester', sans-serif; font-size: 1.05rem;
-  color: #fff; letter-spacing: 0.08em;
 }
 .payment-card::before {
   content: '';
@@ -736,7 +806,7 @@ function renderCheckout() {
     });
     if(!order.burger&&!order.fries&&order.drinks.length===0)
       lines+=`<div class="order-line"><div class="order-line-name" style="color:var(--muted)">Nothing selected</div></div>`;
-    card.innerHTML=`<div class="order-card-name">${order.name}</div>${lines}
+    card.innerHTML<`<div class="order-card-name">${order.name}</div>${lines}
       <div class="order-total"><span>Total</span><span>Â£${order.total}</span></div>`;
     listEl.appendChild(card);
   });
