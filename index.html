@@ -694,6 +694,7 @@ let appliedDiscount = 0;   // percentage
 let appliedCode = '';
 let isMember = null;       // true/false/null
 let memberNumber = '';
+let paymentInitiated = false;
 
 const COUPONS = { '100OFF':100, '20OFF':20, '10OFF':10, '33OFF':33 };
 
@@ -865,14 +866,19 @@ function renderCheckout() {
           <div class="payment-field-value">17691624</div>
         </div>
       </div>
-      <div style="margin-top:14px;text-align:center;"><a href="https://monzo.me/danielscullane/${(finalPence/100).toFixed(2)}?d=The+Scullery" target="_blank" rel="noopener" style="display:inline-block;background:#ff4c41;color:#fff;font-family:'Norwester',sans-serif;font-size:1rem;letter-spacing:0.08em;padding:12px 28px;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(255,76,65,0.4);">Pay Now</a></div>
+      <div style="margin-top:14px;text-align:center;"><a href="https://monzo.me/danielscullane/${(finalPence/100).toFixed(2)}?d=The+Scullery" target="_blank" rel="noopener" onclick="onPayClicked()" style="display:inline-block;background:#ff4c41;color:#fff;font-family:'Norwester',sans-serif;font-size:1rem;letter-spacing:0.08em;padding:12px 28px;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(255,76,65,0.4);">Pay Now</a></div>
       <div class="payment-note">⚠️ Order prepared only after payment is received</div>`:'<div class="payment-note" style="font-size:1rem;opacity:1;color:#4ade80;font-weight:800;">Nothing to pay — enjoy! 🎉</div>'}
     </div>`;
 
   const placeBtn = document.getElementById('btn-place');
   placeBtn.style.display='block';
-  placeBtn.disabled=false;
-  placeBtn.textContent='Place All Orders 🍔';
+  if (finalTotal === 0 || paymentInitiated) {
+    placeBtn.disabled=false;
+    placeBtn.textContent='Place All Orders 🍔';
+  } else {
+    placeBtn.disabled=true;
+    placeBtn.textContent='Pay first, then place your order';
+  }
 }
 function backToMenu() {
   const ex=allOrders.find(o=>o.name===currentName);
@@ -885,20 +891,28 @@ function addAnotherOrder() {
   renderMenu(); showScreen('screen-name');
 }
 
+// ── PAYMENT GATE ────────────────────────────────────────
+function onPayClicked() {
+  paymentInitiated = true;
+  const btn = document.getElementById('btn-place');
+  btn.disabled = false;
+  btn.textContent = 'Place All Orders 🍔';
+}
+
 // ── COUPON ───────────────────────────────────────────────
 function applyCode() {
   const raw = document.getElementById('coupon-input').value.trim().toUpperCase();
   const msgEl = document.getElementById('coupon-msg');
   if (!raw) { msgEl.textContent='Enter a code first'; msgEl.className='coupon-msg err'; return; }
   if (COUPONS[raw] !== undefined) {
-    appliedDiscount = COUPONS[raw]; appliedCode = raw;
+    appliedDiscount = COUPONS[raw]; appliedCode = raw; paymentInitiated = false;
     const pct = appliedDiscount;
     msgEl.textContent = pct===100 ? '🎉 100% off — this one\'s on the house!' : `✅ ${pct}% discount applied!`;
     msgEl.className='coupon-msg ok';
     renderCheckout();
   } else {
     msgEl.textContent='❌ Invalid code — try again'; msgEl.className='coupon-msg err';
-    appliedDiscount=0; appliedCode=''; renderCheckout();
+    appliedDiscount=0; appliedCode=''; paymentInitiated=false; renderCheckout();
   }
 }
 
@@ -974,7 +988,7 @@ function placeOrder() {
 
 function startFresh() {
   allOrders=[];currentName='';currentOrder={burger:false,options:{},fries:false,drinks:[]};
-  appliedDiscount=0;appliedCode='';isMember=null;memberNumber='';
+  appliedDiscount=0;appliedCode='';isMember=null;memberNumber='';paymentInitiated=false;
   document.getElementById('name-input').value=''; renderMenu();
   document.getElementById('order-bar').classList.remove('visible');
   showScreen('screen-name');
